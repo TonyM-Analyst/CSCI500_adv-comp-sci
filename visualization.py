@@ -1,0 +1,67 @@
+from pathlib import Path
+import matplotlib.pyplot as plt
+
+def plot_execution_times(
+    results: list[dict[str, int | float]],
+    title: str = "Merge Sort vs Quick Sort Execution Times",
+) -> None:
+    """
+    Plots the execution times of sorting algorithms.
+
+    Parameters:
+    results (list): A list of dictionaries containing the results of sorting algorithms.
+    title (str): The title of the plot.
+    """
+
+    sizes = [result["size"] for result in results]
+    merge_times = [result["merge_sort_time"] for result in results]
+    quick_times = [result["quick_sort_time"] for result in results]
+
+    plt.figure(figsize=(10, 6))
+    plt.plot(sizes, merge_times, marker="o", label="Merge Sort")
+    plt.plot(sizes, quick_times, marker="s", label="Quick Sort")
+    plt.title(title)
+    plt.xlabel("Dataset Size (Number of Elements)")
+    plt.ylabel("Median Execution Time (ms)")
+    plt.legend()
+    plt.grid(True, alpha=0.3)
+    plt.tight_layout()
+    Path("results").mkdir(exist_ok=True)
+    plt.savefig(
+    "results/sorting_algorithms_execution_times.png", dpi=300, bbox_inches="tight"
+    )
+    plt.show()
+    plt.close()
+
+
+def plot_memory_usage(
+    results: list[dict[str, int | float]],
+    title: str = "Merge Sort vs Quick Sort Memory Usage",
+) -> None:
+    """
+    Plots the memory usage of sorting algorithms.
+
+    Parameters:
+    results (list): A list of dictionaries containing the results of sorting algorithms.
+    title (str): The title of the plot.
+    """
+
+    sizes = [result["size"] for result in results]
+    merge_memory = [result["merge_sort_memory"] for result in results]
+    quick_memory = [result["quick_sort_memory"] for result in results]
+
+    plt.figure(figsize=(10, 6))
+    plt.plot(sizes, merge_memory, marker="o", label="Merge Sort")
+    plt.plot(sizes, quick_memory, marker="s", label="Quick Sort")
+    plt.title(title)
+    plt.xlabel("Dataset Size (Number of Elements)")
+    plt.ylabel("Median Peak Memory Usage (KiB)")
+    plt.legend()
+    plt.grid(True, alpha=0.3)
+    plt.tight_layout()
+    Path("results").mkdir(exist_ok=True)
+    plt.savefig(
+        "results/sorting_algorithms_memory_usage.png", dpi=300, bbox_inches="tight"
+    )
+    plt.show()
+    plt.close()
