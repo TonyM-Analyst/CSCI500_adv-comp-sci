@@ -1,5 +1,10 @@
+"""Visualization helpers for sorting algorithm benchmarks."""
+from algorithms.merge_sort import merge, merge_sort
+from algorithms.quick_sort import partition, quick_sort
 from pathlib import Path
-import matplotlib.pyplot as plt
+
+import matplotlib.pyplot as plt  # pylint: disable=import-error
+
 
 def plot_execution_times(
     results: list[dict[str, int | float]],
@@ -28,7 +33,7 @@ def plot_execution_times(
     plt.tight_layout()
     Path("results").mkdir(exist_ok=True)
     plt.savefig(
-    "results/sorting_algorithms_execution_times.png", dpi=300, bbox_inches="tight"
+        "results/sorting_algorithms_execution_times.png", dpi=300, bbox_inches="tight"
     )
     plt.show()
     plt.close()
@@ -53,6 +58,8 @@ def plot_memory_usage(
     plt.figure(figsize=(10, 6))
     plt.plot(sizes, merge_memory, marker="o", label="Merge Sort")
     plt.plot(sizes, quick_memory, marker="s", label="Quick Sort")
+    plt.yscale("log")
+    plt.xscale("log")
     plt.title(title)
     plt.xlabel("Dataset Size (Number of Elements)")
     plt.ylabel("Median Peak Memory Usage (KiB)")
@@ -65,3 +72,20 @@ def plot_memory_usage(
     )
     plt.show()
     plt.close()
+
+def capture_merge_snapshots(data: list[int]) -> list[list[int]] -> None:
+    """
+    Capture snapshots of the merge sort process.
+    """
+    if len(data) <= 1:
+        return
+
+    mid = len(data) // 2
+    left_half = data[:mid]
+    right_half = data[mid:]
+
+    capture_merge_snapshots(left_half, snapshots)
+    capture_merge_snapshots(right_half, snapshots)
+
+    merged = merge(left_half, right_half)
+    snapshots.append(merged.copy())
