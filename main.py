@@ -4,7 +4,13 @@ from algorithms.merge_sort import merge_sort
 from algorithms.quick_sort import quick_sort
 from benchmark import measure_memory_usage, measure_sorting_time
 from dataset import generate_dataset
-from visualization import plot_execution_times, plot_memory_usage
+from visualization import (
+    plot_execution_times, 
+    plot_memory_usage,
+    capture_merge_snapshots,
+    capture_quick_snapshots,
+    plot_sorting_stages
+)
 
 
 def run_benchmark(size: int, trials: int = 5) -> dict[str, int | float]:
@@ -109,6 +115,37 @@ def demonstrate_sorting() -> None:
     merge_sort_result = verify_sort(merge_sorted_data, expected_sorted_data)
     quick_sort_result = verify_sort(quick_sorted_data, expected_sorted_data)
 
+    
+        # Capture sorting process snapshots
+    merge_snapshots = capture_merge_snapshots(data)
+    quick_snapshots, pivot_index = capture_quick_snapshots(data)
+
+    # Visualize merge sort stages
+    plot_sorting_stages(
+        snapshots=merge_snapshots,
+        algorithm_name="Merge Sort",
+        stage_names=[
+            "Original Dataset",
+            "Sorted Left and Right Halves",
+            "Fully Sorted Dataset",
+        ],
+        filename="merge_sort_stages.png",
+    )
+
+    # Visualize quick sort stages
+    plot_sorting_stages(
+        snapshots=quick_snapshots,
+        algorithm_name="Quick Sort",
+        stage_names=[
+            "Original Dataset",
+            "After First Partition",
+            "Fully Sorted Dataset",
+        ],
+        filename="quick_sort_stages.png",
+        pivot_index=pivot_index,
+    )
+    
+
     print("\n========== DATASET INFORMATION ==========")
     print(f"dataset size: {len(data)}")
     print(f"Original dataset: {data}")
@@ -120,30 +157,29 @@ def demonstrate_sorting() -> None:
     print(f"Quick Sort Results: {quick_sorted_data}")
     print(f"Quick Sort Verification: {quick_sort_result}")
 
-
 def main() -> None:
     """
     Main function to demonstrate sorting algorithms.
     """
     demonstrate_sorting()
 
-    dataset_sizes = [10, 100, 1_000, 10_000, 25_000, 50_000, 100_000]
-    results = []
-    for size in dataset_sizes:
-        print(f"\n=== Benchmarking with dataset size: {size} ===")
-        result = run_benchmark(size)
-        results.append(result)
+    # dataset_sizes = [10, 100, 1_000, 10_000, 25_000, 50_000, 100_000]
+    # results = []
+    # for size in dataset_sizes:
+    #     print(f"\n=== Benchmarking with dataset size: {size} ===")
+    #     result = run_benchmark(size)
+    #     results.append(result)
 
-    # generate a plot of the execution times for merge sort and quick sort
-    plot_execution_times(results)
+    # # generate a plot of the execution times for merge sort and quick sort
+    # plot_execution_times(results)
 
-    # generate a plot of the memory usage for merge sort and quick sort
-    plot_memory_usage(results)
+    # # generate a plot of the memory usage for merge sort and quick sort
+    # plot_memory_usage(results)
 
-    print("\n========== Debugging ==========")
-    print(f"\nTotal benchmark results: {len(results)}")
-    print(f"First benchmark result: {results[0]}")
-    print(f"Last benchmark result: {results[-1]}")
+    # print("\n========== Debugging ==========")
+    # print(f"\nTotal benchmark results: {len(results)}")
+    # print(f"First benchmark result: {results[0]}")
+    # print(f"Last benchmark result: {results[-1]}")
 
 
 if __name__ == "__main__":
