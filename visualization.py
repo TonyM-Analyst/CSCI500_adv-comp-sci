@@ -41,7 +41,7 @@ def plot_execution_times(
 
 def plot_memory_usage(
     results: list[dict[str, int | float]],
-    title: str = "Merge Sort vs Quick Sort Memory Usage",
+    title: str = "Merge Sort vs Quick Sort Peak Traced Memory Usage",
 ) -> None:
     """
     Plots the memory usage of sorting algorithms.
@@ -62,7 +62,7 @@ def plot_memory_usage(
     plt.xscale("log")
     plt.title(title)
     plt.xlabel("Dataset Size (Number of Elements)")
-    plt.ylabel("Median Peak Memory Usage (KiB)")
+    plt.ylabel("Median Peak Traced Memory Usage (KiB)")
     plt.legend()
     plt.grid(True, alpha=0.3)
     plt.tight_layout()
@@ -73,19 +73,43 @@ def plot_memory_usage(
     plt.show()
     plt.close()
 
-def capture_merge_snapshots(data: list[int]) -> list[list[int]] -> None:
+def capture_merge_snapshots(data: list[int]) -> list[list[int]]:
     """
     Capture snapshots of the merge sort process.
     """
-    if len(data) <= 1:
-        return
+    snapshots = [data.copy()]
+    
 
     mid = len(data) // 2
-    left_half = data[:mid]
-    right_half = data[mid:]
+    left_half = merge_sort(data[:mid])
+    right_half = merge_sort(data[mid:])
 
-    capture_merge_snapshots(left_half, snapshots)
-    capture_merge_snapshots(right_half, snapshots)
+    snapshots.append(left_half + right_half)
 
     merged = merge(left_half, right_half)
-    snapshots.append(merged.copy())
+    snapshots.append(merged)
+    return snapshots
+
+def capture_quick_snapshots(data: list[int]) -> list[list[int]]:
+    """
+    Capture snapshots of the quick sort process.
+    """
+    working_data = data.copy()
+    snapshots = [working_data.copy()]
+
+    if len(working_data) > 1:
+        low=0
+        high=len(working_data)-1
+
+        pivot_index = partition(working_data, low, high)
+        snapshots.append(working_data.copy())
+
+        quick_sort(working_data, low, pivot_index - 1)
+        quick_sort(working_data, pivot_index + 1, high)
+    else: 
+        snapshots.append(working_data.copy())
+        
+    snapshots.append(working_data.copy())
+    return snapshots
+    
+    
